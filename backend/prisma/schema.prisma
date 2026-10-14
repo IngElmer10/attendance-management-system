@@ -1,0 +1,103 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AttendanceState {
+  PRESENT
+  ABSENT
+  LATE
+  EXCUSED
+}
+
+enum UserRole {
+  ADMIN
+  STUDENT
+}
+
+model AcademicModule {
+  id          String        @id @default(cuid())
+  code        String        @unique
+  name        String
+  description String?
+  active      Boolean       @default(false)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  students    Student[]
+  sessions    ClassSession[]
+}
+
+model User {
+  id        String   @id @default(cuid())
+  username  String   @unique
+  email     String?  @unique
+  password  String
+  role      UserRole @default(STUDENT)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  student   Student?
+}
+
+model Student {
+  id               String          @id @default(cuid())
+  registrationCode String
+  fullName         String
+  email            String
+  phone            String?
+  active           Boolean         @default(true)
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+  userId           String?         @unique
+  moduleId         String?
+  user             User?           @relation(fields: [userId], references: [id])
+  module           AcademicModule? @relation(fields: [moduleId], references: [id])
+  attendances      Attendance[]
+
+  @@unique([moduleId, registrationCode])
+  @@unique([moduleId, email])
+}
+
+model ClassSession {
+  id         String          @id @default(cuid())
+  moduleId   String
+  title      String
+  date       DateTime
+  startTime  DateTime
+  endTime    DateTime
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+  module     AcademicModule @relation(fields: [moduleId], references: [id])
+  attendances Attendance[]
+
+  @@unique([moduleId, date])
+}
+
+model Attendance {
+  id          String          @id @default(cuid())
+  sessionId   String
+  studentId   String
+  status      AttendanceState @default(PRESENT)
+  observedAt  DateTime?
+  notes       String?
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  session     ClassSession    @relation(fields: [sessionId], references: [id])
+  student     Student         @relation(fields: [studentId], references: [id])
+
+  @@unique([sessionId, studentId])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  entity    String
+  entityId  String
+  action    String
+  actor     String?
+  payload   Json?
+  createdAt DateTime @default(now())
+}
