@@ -27,11 +27,11 @@ Aplicación web para administrar estudiantes, módulos académicos y asistencia 
 
 ### 1. Clonar el repositorio
 
-Reemplaza la URL por la dirección del repositorio en GitHub:
+Clona el repositorio desde GitHub:
 
 ```powershell
-git clone https://github.com/<usuario>/<repositorio>.git
-cd control-asistencia
+git clone https://github.com/IngElmer10/attendance-management-system.git
+cd attendance-management-system
 ```
 
 ### 2. Configurar el backend
