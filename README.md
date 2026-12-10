@@ -1,4 +1,27 @@
-# Sistema de Control de Asistencia
+# Attendance Management System · Sistema de Control de Asistencia
+
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs)
+![NestJS](https://img.shields.io/badge/NestJS-E0234E?style=flat-square&logo=nestjs)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=flat-square&logo=prisma)
+
+> **Project overview (EN):** Web application for academic attendance management, with Excel imports, student and administrator portals, audit history and persistent records across academic modules.
+
+## Problema y objetivos
+
+El proyecto aborda la necesidad de centralizar los registros de asistencia académica, reducir la carga manual de datos y facilitar la consulta de información histórica.
+
+| Objetivo | Solución documentada |
+| --- | --- |
+| Simplificar la carga de información | Importación de estudiantes y horarios mediante Excel |
+| Facilitar el registro y la consulta | Portales de administrador y estudiante |
+| Mejorar la trazabilidad | Correcciones auditadas e historial de actividades |
+| Conservar registros anteriores | Historial por módulo académico en PostgreSQL |
+
+[Consultar requerimientos funcionales](docs/requirements/Requerimientos_Control_Asistencia.pdf)
+
+## Descripción
 
 Aplicación web para administrar estudiantes, módulos académicos y asistencia a clases. Los datos se guardan en PostgreSQL y cada módulo conserva su propio historial.
 
@@ -16,6 +39,28 @@ Aplicación web para administrar estudiantes, módulos académicos y asistencia 
 - Frontend: Next.js 16, React 19 y TypeScript.
 - Backend: NestJS 12, TypeScript y Prisma 5.
 - Base de datos: PostgreSQL 17.
+
+## Arquitectura de la solución
+
+```mermaid
+flowchart LR
+    A[Administrador] --> F[Frontend Next.js]
+    E[Estudiante] --> F
+    X[Archivos Excel] --> F
+    F -->|API REST| B[Backend NestJS]
+    B --> P[Prisma ORM]
+    P --> D[(PostgreSQL)]
+```
+
+El diagrama resume la arquitectura lógica descrita en el repositorio.
+
+## Competencias aplicadas
+
+- Análisis de requerimientos funcionales y diseño de procesos académicos.
+- Modelado y persistencia de información relacional.
+- Importación y organización de datos desde Excel.
+- Diseño de flujos por rol, registro histórico y trazabilidad.
+- Integración de frontend, API y base de datos; documentación de pruebas e instalación.
 
 ## Requisitos
 
